@@ -137,6 +137,10 @@ class Markdown(unittest.TestCase):
         response = type("Response", (), {"charset_encoding": None})
         self.assertIn("A reply, sent after the page ✓", fetch.page_text(body, "https://site.test/", fetch.charset_of(response, body))[1])
 
+    def test_templates_with_only_text_are_dropped(self):
+        body = b'<html><body><p>Docs</p><template id="config">{"theme": "dark", "name": "Docs"}</template></body></html>'
+        self.assertEqual(fetch.page_text(body, "https://site.test/", "utf-8")[1], "Docs")
+
     def test_react_streamed_content(self):
         body = b'<html><body><main><h1>Post</h1><!--$?--><template id="B:0"></template><p>Loading</p><!--/$--></main><div hidden id="S:0"><p>A reply</p></div><script>$RC("B:0","S:0")</script></body></html>'
         self.assertEqual(fetch.page_text(body, "https://site.test/", "utf-8")[1].replace("\n\n", " / "), "# Post / A reply")

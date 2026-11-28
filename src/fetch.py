@@ -65,6 +65,9 @@ def render(node, base, out):
     tag = node.tag if isinstance(node.tag, str) else None
     if tag is None or tag in DROPPED or node.get("role") in DROPPED_ROLES or node.get("hidden") is not None or node.get("aria-hidden") == "true":
         return
+    # Streamed pages put content in <template>, but one with only text holds data, like a site's settings as JSON.
+    if tag == "template" and not len(node):
+        return
     if tag == "pre":
         out.append("\n\n```\n" + node.text_content().strip("\n") + "\n```\n\n")
         return
