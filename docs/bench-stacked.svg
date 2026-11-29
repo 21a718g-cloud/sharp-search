@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1134" width="720" height="1134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+  <title>Comparison of sharp-search and other web MCP servers</title>
+  <desc>Bot-protected pages fetched. Out of 64 pages behind 11 bot-detection systems. Higher is better. Exa: 69%; sharp-search: 66%; Scrapling stealth: 48%; mcp-searxng: 38%; Scrapling HTTP: 33%; wigolo: 31%; DuckDuckGo MCP: 23%; Fetch MCP: 16%; open-webSearch: 13%; Playwright MCP: 9% Peak memory. Highest RAM use while searching and fetching. Lower is better. Fetch MCP: 94 MB; DuckDuckGo MCP: 94 MB; open-webSearch: 176 MB; sharp-search: 235 MB; Scrapling HTTP: 240 MB; Playwright MCP: 773 MB; Scrapling stealth: 1,226 MB; mcp-searxng: 1,243 MB; wigolo: 2,682 MB Tool definition size. Characters added to the agent's context on every request. Lower is better. sharp-search: 882; Fetch MCP: 1,161; Exa: 2,430; open-webSearch: 2,792; DuckDuckGo MCP: 3,161; mcp-searxng: 7,602; Playwright MCP: 22,260; wigolo: 36,043; Scrapling: 49,861</desc>
+  <style>
+    .title { fill: #1f2328; font-size: 16px; font-weight: 600; }
+    .sub { fill: #59636e; font-size: 13px; }
+    .name { fill: #1f2328; font-size: 13px; }
+    .value { fill: #1f2328; font-size: 12.5px; }
+    .tag { fill: #59636e; font-size: 12px; font-weight: 400; }
+    .me { font-weight: 600; }
+    .bar { fill: #8c959f; shape-rendering: crispEdges; }
+    .bar.me { fill: #cf222e; }
+    .bar.banded { fill: url(#banded); }
+    .bar.dotted { fill: url(#dotted); }
+    .band-ground { fill: #d1d9e0; }
+    .band { fill: #8c959f; }
+    .legend { fill: #59636e; font-size: 12px; }
+    @media (prefers-color-scheme: dark) {
+      .title, .name, .value { fill: #e6edf3; }
+      .sub, .tag, .legend { fill: #9198a1; }
+      .bar { fill: #59636e; }
+      .bar.me { fill: #f85149; }
+      .band-ground { fill: #262c36; }
+      .band { fill: #59636e; }
+    }
+  </style>
+  <defs><pattern id="banded" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="band-ground" width="6" height="6"/><rect class="band" width="3" height="6"/></pattern><pattern id="dotted" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="translate(0 62)"><rect class="band-ground" width="4" height="4"/><circle class="band" cx="2.0" cy="2.0" r="1.1"/></pattern></defs>
+  <g transform="translate(0 0)">
+    <text class="title" x="0" y="17">Bot-protected pages fetched</text>
+    <text class="sub" x="0" y="40">Out of 64 pages behind 11 bot-detection systems. Higher is better.</text>
+    <text class="name" x="0" y="74.5">Exa</text>
+    <rect class="bar dotted" x="136" y="62" width="393.2" height="16"/>
+    <text class="value" x="537.2" y="74.3">69%</text>
+    <text class="name me" x="0" y="102.5">sharp-search</text>
+    <rect class="bar me" x="136" y="90" width="375.4" height="16"/>
+    <text class="value me" x="519.4" y="102.3">66%</text>
+    <text class="name" x="0" y="130.5">Scrapling stealth</text>
+    <rect class="bar banded" x="136" y="118" width="277.1" height="16"/>
+    <text class="value" x="421.1" y="130.3">48%</text>
+    <text class="name" x="0" y="158.5">mcp-searxng</text>
+    <rect class="bar banded" x="136" y="146" width="214.5" height="16"/>
+    <text class="value" x="358.5" y="158.3">38%<tspan class="tag" dx="10">with FlareSolverr</tspan></text>
+    <text class="name" x="0" y="186.5">Scrapling HTTP</text>
+    <rect class="bar" x="136" y="174" width="187.7" height="16"/>
+    <text class="value" x="331.7" y="186.3">33%</text>
+    <text class="name" x="0" y="214.5">wigolo</text>
+    <rect class="bar banded" x="136" y="202" width="178.8" height="16"/>
+    <text class="value" x="322.8" y="214.3">31%</text>
+    <text class="name" x="0" y="242.5">DuckDuckGo MCP</text>
+    <rect class="bar" x="136" y="230" width="134.1" height="16"/>
+    <text class="value" x="278.1" y="242.3">23%</text>
+    <text class="name" x="0" y="270.5">Fetch MCP</text>
+    <rect class="bar" x="136" y="258" width="89.4" height="16"/>
+    <text class="value" x="233.4" y="270.3">16%</text>
+    <text class="name" x="0" y="298.5">open-webSearch</text>
+    <rect class="bar" x="136" y="286" width="71.5" height="16"/>
+    <text class="value" x="215.5" y="298.3">13%</text>
+    <text class="name" x="0" y="326.5">Playwright MCP</text>
+    <rect class="bar banded" x="136" y="314" width="53.6" height="16"/>
+    <text class="value" x="197.6" y="326.3">9%</text>
+    <rect class="bar banded" x="0" y="350" width="16.0" height="16"/>
+    <text class="legend" x="24.0" y="362.3">Headless browser</text>
+    <rect class="bar dotted" x="152" y="350" width="16.0" height="16"/>
+    <text class="legend" x="176.0" y="362.3">Hosted</text>
+  </g>
+  <g transform="translate(0 410)">
+    <text class="title" x="0" y="17">Peak memory</text>
+    <text class="sub" x="0" y="40">Highest RAM use while searching and fetching. Lower is better.</text>
+    <text class="name" x="0" y="74.5">Fetch MCP</text>
+    <rect class="bar" x="136" y="62" width="17.7" height="16"/>
+    <text class="value" x="161.7" y="74.3">94 MB</text>
+    <text class="name" x="0" y="102.5">DuckDuckGo MCP</text>
+    <rect class="bar" x="136" y="90" width="17.8" height="16"/>
+    <text class="value" x="161.8" y="102.3">94 MB</text>
+    <text class="name" x="0" y="130.5">open-webSearch</text>
+    <rect class="bar" x="136" y="118" width="33.1" height="16"/>
+    <text class="value" x="177.1" y="130.3">176 MB</text>
+    <text class="name me" x="0" y="158.5">sharp-search</text>
+    <rect class="bar me" x="136" y="146" width="44.4" height="16"/>
+    <text class="value me" x="188.4" y="158.3">235 MB</text>
+    <text class="name" x="0" y="186.5">Scrapling HTTP</text>
+    <rect class="bar" x="136" y="174" width="45.3" height="16"/>
+    <text class="value" x="189.3" y="186.3">240 MB</text>
+    <text class="name" x="0" y="214.5">Playwright MCP</text>
+    <rect class="bar banded" x="136" y="202" width="145.9" height="16"/>
+    <text class="value" x="289.9" y="214.3">773 MB</text>
+    <text class="name" x="0" y="242.5">Scrapling stealth</text>
+    <rect class="bar banded" x="136" y="230" width="231.4" height="16"/>
+    <text class="value" x="375.4" y="242.3">1,226 MB</text>
+    <text class="name" x="0" y="270.5">mcp-searxng</text>
+    <rect class="bar banded" x="136" y="258" width="234.6" height="16"/>
+    <text class="value" x="378.6" y="270.3">1,243 MB</text>
+    <text class="name" x="0" y="298.5">wigolo</text>
+    <rect class="bar banded" x="136" y="286" width="506.2" height="16"/>
+    <text class="value" x="650.2" y="298.3">2,682 MB</text>
+    <rect class="bar banded" x="0" y="322" width="16.0" height="16"/>
+    <text class="legend" x="24.0" y="334.3">Headless browser</text>
+  </g>
+  <g transform="translate(0 792)">
+    <text class="title" x="0" y="17">Tool definition size</text>
+    <text class="sub" x="0" y="40">Characters added to the agent's context on every request. Lower is better.</text>
+    <text class="name me" x="0" y="74.5">sharp-search</text>
+    <rect class="bar me" x="136" y="62" width="8.3" height="16"/>
+    <text class="value me" x="152.3" y="74.3">882<tspan class="tag" dx="10">2 tools</tspan></text>
+    <text class="name" x="0" y="102.5">Fetch MCP</text>
+    <rect class="bar" x="136" y="90" width="10.9" height="16"/>
+    <text class="value" x="154.9" y="102.3">1,161<tspan class="tag" dx="10">1 tool</tspan></text>
+    <text class="name" x="0" y="130.5">Exa</text>
+    <rect class="bar dotted" x="136" y="118" width="22.8" height="16"/>
+    <text class="value" x="166.8" y="130.3">2,430<tspan class="tag" dx="10">2 tools</tspan></text>
+    <text class="name" x="0" y="158.5">open-webSearch</text>
+    <rect class="bar" x="136" y="146" width="26.2" height="16"/>
+    <text class="value" x="170.2" y="158.3">2,792<tspan class="tag" dx="10">6 tools</tspan></text>
+    <text class="name" x="0" y="186.5">DuckDuckGo MCP</text>
+    <rect class="bar" x="136" y="174" width="29.6" height="16"/>
+    <text class="value" x="173.6" y="186.3">3,161<tspan class="tag" dx="10">2 tools</tspan></text>
+    <text class="name" x="0" y="214.5">mcp-searxng</text>
+    <rect class="bar banded" x="136" y="202" width="71.3" height="16"/>
+    <text class="value" x="215.3" y="214.3">7,602<tspan class="tag" dx="10">4 tools</tspan></text>
+    <text class="name" x="0" y="242.5">Playwright MCP</text>
+    <rect class="bar banded" x="136" y="230" width="208.6" height="16"/>
+    <text class="value" x="352.6" y="242.3">22,260<tspan class="tag" dx="10">25 tools</tspan></text>
+    <text class="name" x="0" y="270.5">wigolo</text>
+    <rect class="bar banded" x="136" y="258" width="337.8" height="16"/>
+    <text class="value" x="481.8" y="270.3">36,043<tspan class="tag" dx="10">10 tools</tspan></text>
+    <text class="name" x="0" y="298.5">Scrapling</text>
+    <rect class="bar banded" x="136" y="286" width="467.3" height="16"/>
+    <text class="value" x="611.3" y="298.3">49,861<tspan class="tag" dx="10">17 tools</tspan></text>
+    <rect class="bar banded" x="0" y="322" width="16.0" height="16"/>
+    <text class="legend" x="24.0" y="334.3">Headless browser</text>
+    <rect class="bar dotted" x="152" y="322" width="16.0" height="16"/>
+    <text class="legend" x="176.0" y="334.3">Hosted</text>
+  </g>
+</svg>
