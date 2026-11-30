@@ -12,8 +12,8 @@ RUN case "$TARGETARCH" in \
 
 FROM searxng/searxng:2026.11.23-a7163d091
 LABEL io.modelcontextprotocol.server.name="io.github.Belluxx/sharp-search"
+COPY --from=challenge /build/challenge /app/challenge
 COPY --chown=searxng:searxng searxng/settings.yml /etc/searxng/settings.yml
 COPY src/server.py src/fetch.py /app/
-COPY --from=challenge /build/challenge /app/challenge
 USER searxng
 ENTRYPOINT ["/usr/local/searxng/.venv/bin/python", "/app/server.py"]

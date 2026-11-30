@@ -24,25 +24,25 @@ docker pull ghcr.io/belluxx/sharp-search-mcp
 
 For Cursor and VS Code, in one click:
 
-[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=sharp-search&config=eyJjb21tYW5kIjoiZG9ja2VyIiwiYXJncyI6WyJydW4iLCItaSIsIi0tcm0iLCJnaGNyLmlvL2JlbGx1eHgvc2hhcnAtc2VhcmNoLW1jcCJdfQ==)
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=sharp-search&config=%7B%22command%22%3A%22docker%22%2C%22args%22%3A%5B%22run%22%2C%22-i%22%2C%22--rm%22%2C%22ghcr.io%2Fbelluxx%2Fsharp-search-mcp%22%5D%7D)
+[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=sharp-search&config=eyJjb21tYW5kIjoiZG9ja2VyIiwiYXJncyI6WyJydW4iLCItaSIsIi0tcm0iLCItLXB1bGw9YWx3YXlzIiwiZ2hjci5pby9iZWxsdXh4L3NoYXJwLXNlYXJjaC1tY3AiXX0=)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=sharp-search&config=%7B%22command%22%3A%22docker%22%2C%22args%22%3A%5B%22run%22%2C%22-i%22%2C%22--rm%22%2C%22--pull%3Dalways%22%2C%22ghcr.io%2Fbelluxx%2Fsharp-search-mcp%22%5D%7D)
 
 Claude Code:
 
 ```sh
-claude mcp add -s user sharp-search -- docker run -i --rm ghcr.io/belluxx/sharp-search-mcp
+claude mcp add -s user sharp-search -- docker run -i --rm --pull=always ghcr.io/belluxx/sharp-search-mcp
 ```
 
 Codex:
 
 ```sh
-codex mcp add sharp-search -- docker run -i --rm ghcr.io/belluxx/sharp-search-mcp
+codex mcp add sharp-search -- docker run -i --rm --pull=always ghcr.io/belluxx/sharp-search-mcp
 ```
 
 Pi:
 
 ```sh
-pi mcp add sharp-search --exposure direct -- docker run -i --rm ghcr.io/belluxx/sharp-search-mcp
+pi mcp add sharp-search --exposure direct -- docker run -i --rm --pull=always ghcr.io/belluxx/sharp-search-mcp
 ```
 
 ## Blocked pages
@@ -51,7 +51,7 @@ A fetch sends requests as Safari. If a site blocks it, it is fetched again as th
 of Slack and iMessage. To skip those retries, add `--no-fallbacks`:
 
 ```sh
-docker run -i --rm ghcr.io/belluxx/sharp-search-mcp --no-fallbacks
+docker run -i --rm --pull=always ghcr.io/belluxx/sharp-search-mcp --no-fallbacks
 ```
 
 ## Security stuff
@@ -64,5 +64,5 @@ docker run -i --rm ghcr.io/belluxx/sharp-search-mcp --no-fallbacks
 For extra hardening:
 
 ```sh
-docker run -i --rm --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges --memory 512m ghcr.io/belluxx/sharp-search-mcp
+docker run -i --rm --pull=always --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges --memory 512m ghcr.io/belluxx/sharp-search-mcp
 ```
