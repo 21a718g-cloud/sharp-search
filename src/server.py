@@ -51,7 +51,7 @@ TOOLS = [
     },
     {
         "name": "fetch",
-        "description": "Fetch a web page as Markdown. Long pages are split into chunks; to continue, pass the offset given at the end of the previous chunk.",
+        "description": "Fetch a web page as Markdown. Reads pages that other fetch tools often can't, such as Reddit and sites behind bot checks. Long pages are split into chunks; to continue, pass the offset given at the end of the previous chunk.",
         "inputSchema": {
             "type": "object",
             "properties": {
