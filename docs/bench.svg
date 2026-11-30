@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 417" width="1160" height="417" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
   <title>Comparison of sharp-search and other web MCP servers</title>
-  <desc>Bot-protected pages fetched. Out of 64 pages behind 11 bot-detection systems. Higher is better. Exa: 69%; sharp-search: 66%; Scrapling stealth: 48%; mcp-searxng: 38%; Scrapling HTTP: 33%; wigolo: 31%; DuckDuckGo MCP: 23%; Fetch MCP: 16%; open-webSearch: 13%; Claude Code: 13%; Playwright MCP: 9% Peak memory. Highest RAM use while searching and fetching. Lower is better. Fetch MCP: 94 MB; DuckDuckGo MCP: 94 MB; open-webSearch: 176 MB; sharp-search: 235 MB; Scrapling HTTP: 240 MB; Playwright MCP: 773 MB; Scrapling stealth: 1,226 MB; mcp-searxng: 1,243 MB; wigolo: 2,682 MB Tool definition size. Characters added to the agent's context on every request. Lower is better. sharp-search: 882; Fetch MCP: 1,161; Claude Code: 2,024; Exa: 2,430; open-webSearch: 2,792; DuckDuckGo MCP: 3,161; mcp-searxng: 7,602; Playwright MCP: 22,260; wigolo: 36,043; Scrapling: 49,861</desc>
+  <desc>Bot-protected pages fetched. Out of 64 pages behind 11 bot-detection systems. Higher is better. Exa: 69%; sharp-search: 66%; Scrapling stealth: 48%; mcp-searxng: 38%; Scrapling HTTP: 33%; wigolo: 31%; DuckDuckGo MCP: 23%; Fetch MCP: 16%; open-webSearch: 13%; Claude Code: 13%; Playwright MCP: 9% Peak memory. Highest RAM use while searching and fetching. Lower is better. Fetch MCP: 94 MB; DuckDuckGo MCP: 94 MB; open-webSearch: 176 MB; sharp-search: 235 MB; Scrapling HTTP: 240 MB; Playwright MCP: 773 MB; Scrapling stealth: 1,226 MB; mcp-searxng: 1,243 MB; wigolo: 2,682 MB Tool definition size. Characters added to the agent's context on every request. Lower is better. sharp-search: 974; Fetch MCP: 1,161; Claude Code: 2,024; Exa: 2,430; open-webSearch: 2,792; DuckDuckGo MCP: 3,161; mcp-searxng: 7,602; Playwright MCP: 22,260; wigolo: 36,043; Scrapling: 49,861</desc>
   <style>
     .title { fill: #1f2328; font-size: 16px; font-weight: 600; }
     .sub { fill: #59636e; font-size: 13px; }
@@ -106,8 +106,8 @@
     <text class="sub" x="0" y="40">Characters added to the agent's context</text>
     <text class="sub" x="0" y="59">on every request. Lower is better.</text>
     <text class="name me" x="0" y="93.5">sharp-search</text>
-    <rect class="bar me" x="136" y="81" width="1.9" height="16"/>
-    <text class="value me" x="145.9" y="93.3">882<tspan class="tag" dx="10">2 tools</tspan></text>
+    <rect class="bar me" x="136" y="81" width="2.1" height="16"/>
+    <text class="value me" x="146.1" y="93.3">974<tspan class="tag" dx="10">2 tools</tspan></text>
     <text class="name" x="0" y="121.5">Fetch MCP</text>
     <rect class="bar" x="136" y="109" width="2.5" height="16"/>
     <text class="value" x="146.5" y="121.3">1,161<tspan class="tag" dx="10">1 tool</tspan></text>
