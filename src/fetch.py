@@ -95,7 +95,9 @@ def render(node, base, out):
         href = urljoin(base, node.get("href") or "")
         label = "".join(out[start:]).strip()
         if label and href.startswith(("http://", "https://")) and urldefrag(href)[0] != urldefrag(base)[0] and len(href) <= MAX_ADDRESS:
-            out[start:] = [f"[{label}]({href})"]
+            # A link within the site is written from the site's root, when that leads back to the same address.
+            path = href.removeprefix(urljoin(base, "/")[:-1])
+            out[start:] = [f"[{label}]({path if urljoin(base, path) == href else href})"]
 
     if tag in BLOCKS or tag in HEADINGS:
         out.append("\n\n")

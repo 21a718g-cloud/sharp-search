@@ -146,8 +146,8 @@ class Markdown(unittest.TestCase):
         self.assertEqual(fetch.page_text(body, "https://site.test/", "utf-8")[1].replace("\n\n", " / "), "# Post / A reply")
 
     def test_links(self):
-        body = b'<html><body><p><a href="#details">Details</a> of this page, <a href="/other#top">another page</a> and <a href="/ad?t=' + b"x" * 600 + b'">an ad</a></p></body></html>'
-        self.assertEqual(fetch.page_text(body, "https://site.test/page", "utf-8")[1], "Details of this page, [another page](https://site.test/other#top) and an ad")
+        body = b'<html><body><p><a href="#details">Details</a> of this page, <a href="/other#top">another page</a>, <a href="//site.test//cdn.test/x">an odd one</a>, <a href="https://else.test/">another site</a> and <a href="/ad?t=' + b"x" * 600 + b'">an ad</a></p></body></html>'
+        self.assertEqual(fetch.page_text(body, "https://site.test/page", "utf-8")[1], "Details of this page, [another page](/other#top), [an odd one](https://site.test//cdn.test/x), [another site](https://else.test/) and an ad")
 
     def test_elements(self):
         body = b"<html><title>T</title><nav>Menu</nav><h2>Steps</h2><ul><li>One</li><li>Two</li></ul><table><tr><td>a</td><td>b</td></tr></table><pre>x  = 1\n  y</pre><footer>Legal</footer></html>"
@@ -155,7 +155,7 @@ class Markdown(unittest.TestCase):
 
     def test_table_row_is_one_line(self):
         body = b'<html><body><table><tr><th><p>Name</p></th><th>Size<br>(MB)</th></tr><tr><td></td><td> </td></tr><tr><td><ul><li>a</li><li>b</li></ul></td><td><a href="/x">1</a></td></tr></table></body></html>'
-        self.assertEqual(fetch.page_text(body, "https://site.test/", "utf-8")[1], "| Name | Size (MB)\n| - a - b | [1](https://site.test/x)")
+        self.assertEqual(fetch.page_text(body, "https://site.test/", "utf-8")[1], "| Name | Size (MB)\n| - a - b | [1](/x)")
 
     def test_table_that_lays_out_a_page_is_blocks(self):
         text = b"word " * 300
