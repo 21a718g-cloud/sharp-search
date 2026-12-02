@@ -110,7 +110,7 @@
   <rect class="box" x="820" y="206" width="210" height="76"/>
   <use class="icon" href="#i-browser" x="836" y="234" width="20" height="20"/>
   <text class="title" x="868" y="239">Websites</text>
-  <text class="sub" x="868" y="259">requested as Chrome</text>
+  <text class="sub" x="868" y="259">requested as Safari</text>
 
   <!-- Arrows -->
   <path class="line" d="M191,171 H259" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
