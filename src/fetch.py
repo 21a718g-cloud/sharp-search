@@ -45,8 +45,10 @@ DROPPED_ROLES = {"navigation", "banner", "contentinfo", "complementary", "search
 HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 BLOCKS = {
     "address", "article", "blockquote", "details", "div", "dl", "dd", "dt", "fieldset", "figcaption", "figure", "form", "header", "hr",
-    "main", "ol", "p", "section", "summary", "table", "ul",
+    "main", "ol", "p", "section", "summary", "table", "td", "th", "ul",
 }
+# The most text in a table cell for its row to be one line. A table that lays out a page has cells with more.
+CELL = 1000
 
 # React's streaming SSR moves late content into place with $RC(boundary, content) and
 # $RS(segment, placeholder).
@@ -71,6 +73,10 @@ def render(node, base, out):
     if tag == "pre":
         out.append("\n\n```\n" + node.text_content().strip("\n") + "\n```\n\n")
         return
+    if tag == "tr" and (row := cells(node, base)) is not None:
+        if any(row):
+            out.append("\n| " + " | ".join(row))
+        return
     if tag == "br":
         out.append("\n")
     elif tag in BLOCKS:
@@ -79,10 +85,6 @@ def render(node, base, out):
         out.append("\n\n" + "#" * int(tag[1]) + " ")
     elif tag == "li":
         out.append("\n- ")
-    elif tag == "tr":
-        out.append("\n")
-    elif tag in ("td", "th"):
-        out.append(" | ")
 
     start = len(out)
     out.append(inline(node.text))
@@ -97,6 +99,14 @@ def render(node, base, out):
 
     if tag in BLOCKS or tag in HEADINGS:
         out.append("\n\n")
+
+
+def cells(row, base):
+    """The cells of a table row, when the row is one line. None for a row that lays out a page, with a long text, code or another table: its cells are blocks."""
+    found = list(row.iter("td", "th"))
+    if not found or list(row.iter("pre", "table")) or any(len(inline(cell.text_content())) > CELL for cell in found):
+        return None
+    return [inline(text_of([cell], base)) for cell in found]
 
 
 def move_into_place(source, anchor):

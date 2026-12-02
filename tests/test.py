@@ -153,6 +153,15 @@ class Markdown(unittest.TestCase):
         body = b"<html><title>T</title><nav>Menu</nav><h2>Steps</h2><ul><li>One</li><li>Two</li></ul><table><tr><td>a</td><td>b</td></tr></table><pre>x  = 1\n  y</pre><footer>Legal</footer></html>"
         self.assertEqual(fetch.page_text(body, "https://site.test/", "utf-8"), ("T", "## Steps\n\n- One\n- Two\n\n| a | b\n\n```\nx  = 1\n  y\n```"))
 
+    def test_table_row_is_one_line(self):
+        body = b'<html><body><table><tr><th><p>Name</p></th><th>Size<br>(MB)</th></tr><tr><td></td><td> </td></tr><tr><td><ul><li>a</li><li>b</li></ul></td><td><a href="/x">1</a></td></tr></table></body></html>'
+        self.assertEqual(fetch.page_text(body, "https://site.test/", "utf-8")[1], "| Name | Size (MB)\n| - a - b | [1](https://site.test/x)")
+
+    def test_table_that_lays_out_a_page_is_blocks(self):
+        text = b"word " * 300
+        body = b"<html><body><table><tr><td>Menu</td><td><table><tr><td>a</td><td>b</td></tr></table></td></tr><tr><td>1<br>2</td><td><pre>x  = 1\n  y</pre></td></tr><tr><td><p>" + text + b"</p><p>End</p></td></tr></table></body></html>"
+        self.assertEqual(fetch.page_text(body, "https://site.test/", "utf-8")[1], "Menu\n\n| a | b\n\n1\n2\n\n```\nx  = 1\n  y\n```\n\n" + text.decode().strip() + "\n\nEnd")
+
     def test_form_content_is_kept(self):
         # Some sites wrap the whole page in a form.
         body = b'<html><body>Shop<form><h1>Board</h1><label>Price <b>10</b></label><input value="1"><select><option>IT</option></select><textarea>Note</textarea><button>Buy</button></form></body></html>'
