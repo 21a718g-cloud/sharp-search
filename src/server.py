@@ -281,7 +281,8 @@ class Handler(BaseHTTPRequestHandler):
     def allowed(self):
         """Rejects other origins, so that websites can't reach the server through a browser."""
         origin = urllib.parse.urlsplit(self.headers.get("origin") or "http://localhost").hostname
-        if self.path != "/mcp":
+        # Clients may add a query string to the URL, such as OpenCode's ?codemode=false.
+        if self.path.partition("?")[0] != "/mcp":
             self.send(404)
         elif origin not in ("localhost", "127.0.0.1", "::1"):
             self.send(403)
@@ -295,6 +296,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("content-type", "application/json")
         if status == 405:
             self.send_header("allow", "POST")
+        # A rejected request's body may still be on the connection, where it would be parsed as the start of the next request.
+        if status >= 400:
+            self.send_header("connection", "close")
         self.send_header("content-length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
