@@ -63,10 +63,16 @@ def inline(text):
     return re.sub(r"\s+", " ", text or "")
 
 
+def shown(node):
+    """Whether a reader sees the node: an element that isn't hidden or dropped."""
+    return (isinstance(node.tag, str) and node.tag not in DROPPED and node.get("role") not in DROPPED_ROLES
+            and node.get("hidden") is None and node.get("aria-hidden") != "true")
+
+
 def render(node, base, out):
-    tag = node.tag if isinstance(node.tag, str) else None
-    if tag is None or tag in DROPPED or node.get("role") in DROPPED_ROLES or node.get("hidden") is not None or node.get("aria-hidden") == "true":
+    if not shown(node):
         return
+    tag = node.tag
     # Streamed pages put content in <template>, but one with only text holds data, like a site's settings as JSON.
     if tag == "template" and not len(node):
         return
@@ -92,23 +98,32 @@ def render(node, base, out):
         render(child, base, out)
         out.append(inline(child.tail))
     if tag == "a":
-        href = urljoin(base, node.get("href") or "")
+        href = resolve(base, node.get("href") or "")
         label = "".join(out[start:]).strip()
-        if label and href.startswith(("http://", "https://")) and urldefrag(href)[0] != urldefrag(base)[0] and len(href) <= MAX_ADDRESS:
-            # A link within the site is written from the site's root, when that leads back to the same address.
-            path = href.removeprefix(urljoin(base, "/")[:-1])
-            out[start:] = [f"[{label}]({path if urljoin(base, path) == href else href})"]
+        if label and href and href.startswith(("http://", "https://")) and urldefrag(href)[0] != urldefrag(base)[0] and len(href) <= MAX_ADDRESS:
+            out[start:] = [f"[{label}]({href})"]
 
     if tag in BLOCKS or tag in HEADINGS:
         out.append("\n\n")
 
 
 def cells(row, base):
-    """The cells of a table row, when the row is one line. None for a row that lays out a page, with a long text, code or another table: its cells are blocks."""
-    found = list(row.iter("td", "th"))
-    if not found or list(row.iter("pre", "table")) or any(len(inline(cell.text_content())) > CELL for cell in found):
+    """The cells of a table row, when the row is one line: all it shows is its own cells, each short and with no code, table
+    or row inside. None for any other row, such as one that lays out a page: its cells are blocks."""
+    found = [child for child in row if shown(child)]
+    if not found or (row.text or "").strip() or any((child.tail or "").strip() for child in row):
+        return None
+    if any(cell.tag not in ("td", "th") or list(cell.iter("tr", "pre", "table")) or len(inline(cell.text_content())) > CELL for cell in found):
         return None
     return [inline(text_of([cell], base)) for cell in found]
+
+
+def resolve(base, address):
+    """The absolute URL that `address` leads to from `base`, or None if it isn't a valid URL."""
+    try:
+        return urljoin(base, address)
+    except ValueError:
+        return None
 
 
 def move_into_place(source, anchor):
@@ -213,12 +228,12 @@ def public(ip):
 
 def pin(session, address):
     """Pin the session's next request to a checked IP, so that curl never does its own DNS lookup."""
-    parts = urlsplit(address)
     try:
+        parts = urlsplit(address)
         port = parts.port or (443 if parts.scheme == "https" else 80)
     except ValueError:
-        port = None
-    if parts.scheme not in ("http", "https") or not parts.hostname or port is None:
+        parts, port = None, None
+    if port is None or parts.scheme not in ("http", "https") or not parts.hostname:
         raise Unreadable(f"not an http(s) URL: {address}")
     try:
         found = socket.getaddrinfo(parts.hostname, port, type=socket.SOCK_STREAM)
@@ -248,7 +263,8 @@ def load(session, deadline, method, address, data=None, headers=None):
         if response.status_code not in (301, 302, 303, 307, 308) or not location:
             break
         response.close()
-        address = urljoin(address, location)
+        # pin rejects a target that isn't a valid URL.
+        address = resolve(address, location) or location
         if response.status_code == 303 or (method == "POST" and response.status_code in (301, 302)):
             method, data, headers = "GET", None, None
     else:
@@ -289,17 +305,17 @@ def run_scripts(address, html):
 
 def challenge(session, address, html):
     step = run_scripts(address, html)
-    if not step or not isinstance(step.get("url"), str) or not isinstance(step.get("method"), str):
+    if not step or not isinstance(step.get("url"), str) or not isinstance(step.get("method"), str) or not (url := resolve(address, step["url"])):
         return None
     site = urlsplit(address)
-    target = urlsplit(step["url"])
+    target = urlsplit(url)
     if target.scheme not in ("http", "https") or target.netloc != site.netloc:
         return None
     for pair in (step.get("cookie") or "").split(";"):
         name, _, value = pair.strip().partition("=")
         if name:
             session.cookies.set(name, value, domain=site.hostname)
-    return step["method"], step["url"], step.get("body"), {"content-type": step["type"]} if step.get("type") else None
+    return step["method"], url, step.get("body"), {"content-type": step["type"]} if step.get("type") else None
 
 
 def fetch_in(session, address, deadline):
