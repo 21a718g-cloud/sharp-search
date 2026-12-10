@@ -93,3 +93,36 @@ For extra hardening:
 ```sh
 docker run -i --rm --pull=always --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges --memory 512m ghcr.io/belluxx/sharp-search-mcp
 ```
+
+## Install without Docker
+
+`install-nodocker.sh` builds the same pieces as the Dockerfile on Linux or macOS, with no root and no Docker.
+
+```sh
+git clone https://github.com/21a718g-cloud/sharp-search
+cd sharp-search
+bash install-nodocker.sh      # installs into ~/.sharp-search; set PREFIX=/some/dir to change it
+```
+
+Prerequisites: `bash`, `git`, `curl`, `unzip` and an internet connection. About 570 MB of disk. The script installs [uv](https://docs.astral.sh/uv/) if it is missing, and uv fetches Python 3.12 (SearXNG needs 3.11 or newer). It also installs Deno 2.9.8, pins SearXNG to the Dockerfile's commit, compiles `challenge/challenge.mjs`, and writes the launcher `~/.sharp-search/sharp-search-mcp`. Install takes about a minute.
+
+What the launcher sets, if you start `server.py` yourself:
+
+| Variable | Value |
+|---|---|
+| `SEARXNG_DIR` | `$PREFIX/searxng`. The script patches this one line into its copy of `server.py`, which hardcodes `/usr/local/searxng` otherwise. |
+| `SEARXNG_SETTINGS_PATH` | `$PREFIX/settings.yml`, a copy of `searxng/settings.yml`. |
+| `GRANIAN_INTERFACE` | `wsgi`. SearXNG crashes under granian's default mode without it. |
+
+The compiled `challenge` binary must sit next to `fetch.py` (the script does this in `$PREFIX/app`).
+
+Add it to an MCP client:
+
+```sh
+claude mcp add -s user sharp-search -- ~/.sharp-search/sharp-search-mcp
+codex mcp add sharp-search -- ~/.sharp-search/sharp-search-mcp
+```
+
+Use the full path if `~` is not expanded by your shell. Pass `--no-fallbacks` after the launcher path to skip the retries described under Blocked pages.
+
+**Caveat: your IP address matters.** Bot checks judge the network as much as the client. From a datacenter or cloud IP, some sites (Stack Overflow, npm, Genius, Etsy and G2 in our test) return 403 before any challenge is served, and no client can fix that. From a home connection results are closer to the benchmark above. Sites behind DataDome and Akamai (Reuters, eBay, SEC) worked even from a cloud IP. This setup is untested on macOS.
